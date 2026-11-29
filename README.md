@@ -100,20 +100,24 @@ Higg_Project/
 
 ---
 
-## Results Summary (Placeholder)
+## Results Summary
 
-> Populate the table below after running `task_higg.ipynb` end-to-end on the local environment.
+Evaluated on the stratified 50,000-event holdout validation set (`N_ref = 250,000` luminosity scaling) and 5-fold out-of-fold (OOF) cross-validation on the 200,000-event development split.
 
 | Model | Holdout ROC-AUC | AMS @ Default (0.50) | Optimal Threshold ($\tau^*$) | Holdout Best AMS | Signal Fraction |
 |---|---:|---:|---:|---:|---:|
-| Dummy Classifier | TBD | TBD | TBD | TBD | TBD |
-| Logistic Regression | TBD | TBD | TBD | TBD | TBD |
-| Random Forest | TBD | TBD | TBD | TBD | TBD |
-| CatBoost (Balanced) | TBD | TBD | TBD | TBD | TBD |
-| Tuned XGBoost (Balanced) | TBD | TBD | TBD | TBD | TBD |
-| **Blended Ensemble (5-Fold OOF Tuned)** | **TBD** | **TBD** | **TBD** | **TBD** | **TBD** |
+| Dummy Classifier | 0.5000 | 0.0000 | 0.3427 | 1.0873 | 100.00% |
+| Logistic Regression | 0.8739 | 2.5811 | 0.6738 | 2.8838 | 19.56% |
+| Random Forest | 0.9074 | 2.9206 | 0.7872 | 3.5792 | 15.08% |
+| CatBoost (Balanced) | 0.9019 | 2.4048 | 0.9380 | 3.7065 | 14.79% |
+| Tuned XGBoost (Balanced) | 0.9026 | 2.4340 | 0.9401 | 3.8098 | 13.77% |
+| **Blended Ensemble (70% XGB + 30% CB)** | **0.9029** | **2.4260** | **0.9389** | **3.8101** | **14.20%** |
 
-### Out-of-Fold Validation Summary
-- **5-Fold Mean OOF AMS (Default `0.50`):** `TBD`
-- **5-Fold Mean OOF AMS (OOF-Tuned $\tau^*$):** `TBD +/- TBD`
-- **Selected Blend Ratio (XGBoost / CatBoost):** `TBD`
+### Out-of-Fold & Ablation Summary
+- **Selected Blend Ratio:** `70% Tuned XGBoost + 30% Balanced CatBoost` (`OOF ROC-AUC = 0.9009`)
+- **5-Fold Mean OOF AMS (Default `0.50`):** `2.3964` (`Global OOF AMS @ 0.50 = 2.3962`)
+- **5-Fold Mean OOF AMS (OOF-Tuned $\tau^* = 0.9344$):** `3.6794 +/- 0.0898` (`Global OOF AMS @ 0.9344 = 3.6773`, OOF signal fraction `14.95%`)
+- **Holdout AMS at Leak-Free OOF Threshold (`0.9344`):** `3.7644` (`+1.3385` gain over default `0.50`)
+- **Preprocessing & Weight Ablations (Holdout Best AMS):**
+  - `NaN + Median Impute` (`3.5792`) outperformed keeping `-999.0` literally (`3.4841`) on Random Forest.
+  - Balanced/weighted XGBoost (`3.7290` balanced / `3.7517` raw) outperformed unweighted XGBoost (`3.7079`).
