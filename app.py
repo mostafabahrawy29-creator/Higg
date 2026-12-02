@@ -211,6 +211,8 @@ def compute_separability(df: pd.DataFrame, features: list[str]) -> pd.DataFrame:
                 "KL Divergence": round(kl_div, 4),
             }
         )
+    if not rows:
+        return pd.DataFrame(columns=["Feature", "KS Statistic", "KS p-value", "KL Divergence"])
     return pd.DataFrame(rows).sort_values("KS Statistic", ascending=False).reset_index(drop=True)
 
 
