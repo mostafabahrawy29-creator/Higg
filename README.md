@@ -1,5 +1,7 @@
 # Higgs Boson Signal vs. Background Classification
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://higgs-atlas-classifier.streamlit.app/)
+
 End-to-end machine learning pipeline for identifying Higgs boson decays ($H \to \tau^+\tau^-$) from simulated ATLAS detector collision events using physics-informed feature engineering, class-balanced event weighting, gradient-boosted decision trees, and out-of-fold Approximate Median Significance (AMS) threshold optimization.
 
 ---
