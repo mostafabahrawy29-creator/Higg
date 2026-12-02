@@ -23,7 +23,7 @@ PROJECT_DIR = Path(__file__).resolve().parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
 
-from src.features import SENTINEL_VALUE, engineer_features  # noqa: E402
+from src.features import SENTINEL_VALUE, prepare_features  # noqa: E402
 from src.metrics import DEFAULT_B_REG, calculate_ams  # noqa: E402
 
 st.set_page_config(
@@ -395,7 +395,7 @@ elif page == "📊 Physics Analytics":
             st.plotly_chart(apply_transparent_plotly(fig_pca), use_container_width=True)
 
         if st.checkbox("Preview Engineered Features (`src/features.py`)"):
-            st.dataframe(engineer_features(filtered_df.head(50).copy()), use_container_width=True)
+            st.dataframe(prepare_features(filtered_df.head(50).copy()), use_container_width=True)
 
 # --- Page 3: Particle Classifier ---
 else:
